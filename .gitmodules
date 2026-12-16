@@ -73,3 +73,6 @@
 [submodule "pack/github/opt/vim-go-syntax.git"]
 	path = pack/github/opt/vim-go-syntax.git
 	url = https://github.com/charlespascoe/vim-go-syntax.git
+[submodule "pack/github/opt/gruvbox-material"]
+	path = pack/github/opt/gruvbox-material
+	url = https://github.com/sainnhe/gruvbox-material

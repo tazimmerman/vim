@@ -10,7 +10,7 @@ set fillchars=
 set formatoptions=tcroqnlj
 set hidden
 set list
-set listchars=tab:\│\ ,space:·,multispace:·,lead:·,trail:·,extends:▸,precedes:◂
+set listchars=tab:\│\ ,multispace:·,lead:·,trail:·,extends:▸,precedes:◂
 set makeprg=make
 set noswapfile
 set nowrap
@@ -19,6 +19,12 @@ set showmatch
 set switchbuf=usetab
 set updatetime=500
 set virtualedit=block
+if &term =~ "screen" || &term =~ "tmux"
+    let &t_BE = "\e[?2004h"
+    let &t_BD = "\e[?2004l"
+    let &t_PS = "\e[200~"
+    let &t_PE = "\e[201~"
+endif
 " }}}
 
 " Paths {{{
@@ -133,6 +139,7 @@ else
     endif
 
     set t_ut=
+    set t_BE=
 endif
 " }}}
 
@@ -176,6 +183,7 @@ let g:loaded_netrwPlugin=1
 
 packadd! badwolf
 packadd! gruvbox
+packadd! gruvbox-material
 packadd! papercolor-theme
 packadd! tender.vim
 packadd! vim-airline
@@ -225,6 +233,11 @@ let g:badwolf_tabline=2
 let g:gruvbox_italics=1
 let g:gruvbox_italicize_strings=1
 let g:gruvbox_number_column='bg1'
+let g:gruvbox_material_foreground='material'
+let g:gruvbox_material_background='medium'
+let g:gruvbox_material_better_performance=1
+let g:gruvbox_material_enable_bold=1
+let g:gruvbox_material_enable_italic=1
 " }}}
 
 " Colors {{{
@@ -272,8 +285,9 @@ let g:ale_go_golangci_lint_package=1
 let g:ale_go_goimports_executable='~/go/bin/goimports'
 let g:ale_go_gopls_executable='~/go/bin/gopls'
 let g:ale_cpp_gcc_options='-std=c++14 -Wall -Wextra -Wpedantic -Wconversion'
+let g:ale_python_pyright_executable='basedpyright-langserver'
 let g:ale_python_pyright_config={
-    \ 'pyright': { 'disableLanguageServices': v:true }
+    \ 'pyright': { 'disableLanguageServices': v:false },
     \ }
 let g:ale_python_ruff_options='--ignore=E501,W291,E722' " line too long, trailing whitespace, bare except
 " }}}
@@ -287,6 +301,16 @@ let g:grepper.prompt=0
 " Git Gutter {{{
 let g:gitgutter_terminal_reports_focus=0
 let g:gitgutter_preview_win_floating=1
+let g:gitgutter_floating_window_options={
+    \ "line": "cursor+1",
+    \ "col": "cursor",
+    \ "moved": "any",
+    \ "border": [1,1,1,1],
+    \ "borderchars": ['─','│','─','│','╭','╮','╯','╰',],
+    \ "padding": [1,1,1,1],
+    \ "pos": "botleft",
+    \ "wrap": 0
+    \ }
 " }}}
 
 " FZF {{{
@@ -341,6 +365,9 @@ nmap <silent> [l <Plug>(ale_previous)
 nmap <silent> <leader>l <Plug>(ale_lint)
 nmap <silent> g] <Plug>(ale_go_to_definition)
 nmap <silent> g^ <Plug>(ale_find_references)
+
+" Git blame for the current line
+nmap <silent> <leader>gl :call setbufvar(winbufnr(popup_atcursor(split(system("git log -n 1 -L " . line(".") . ",+1:" . expand("%:p")), "\n"), { "border": [1,1,1,1], "borderchars": ['─','│','─','│','╭','╮','╯','╰',], "padding": [1,1,1,1], "pos": "botleft", "wrap": 0 })), "&filetype", "git")<CR>
 
 " Grepper shortcuts
 nmap <silent> gs <Plug>(GrepperOperator)
