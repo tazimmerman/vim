@@ -50,10 +50,6 @@ endif
 set errorformat^=%C\ %.%#,%A\ \ File\ \"%f\"\\,\ line\ %l%.%#,%Z%[%^\ ]%\\@=%m
 " }}}
 
-" {{{ Diff
-set diffopt-=internal
-" }}}
-
 " Search {{{
 set ignorecase
 set smartcase
@@ -133,10 +129,6 @@ if has('gui') && has('gui_running')
 else
     set lazyredraw
     set termguicolors
-
-    if !has('nvim')
-        set ttyfast
-    endif
 
     set t_ut=
     set t_BE=
@@ -383,7 +375,6 @@ nmap <silent> <leader>ft :Tags<CR>
 " Wrap a word in quotes
 nnoremap <silent> <leader>q' ciw'<C-R><C-O>"'<Esc>
 nnoremap <silent> <leader>q" ciw"<C-R><C-O>""<Esc>
-nnoremap <silent> <leader>q" ciw"<C-R><C-O>""<Esc>
 nnoremap <silent> <leader>q( ciw(<C-R><C-O>")<Esc>
 nnoremap <silent> <leader>q[ ciw[<C-R><C-O>"]<Esc>
 nnoremap <silent> <leader>q{ ciw{<C-R><C-O>"}<Esc>
@@ -456,35 +447,6 @@ function! s:go_to_httpstatuses(code)
     call system(s:open_cmd . url . code)
 endfunction
 command! -nargs=1 HttpStatus :call <SID>go_to_httpstatuses(<q-args>)
-" }}}
-
-" FZF {{{
-if has('nvim')
-    let g:fzf_layout={'window': 'call FloatingFZF()'}
-
-    function! FloatingFZF()
-        " scratch, unlisted, new, empty, unnamed buffer
-        let buf=nvim_create_buf(v:false, v:true)
-        " % of the height
-        let height=float2nr(&lines * 0.5)
-        " % of the width
-        let width=float2nr(&columns * 0.5)
-        " horizontal position (centered)
-        let xpos=float2nr((&columns - width) / 2)
-        " vertical position (centered)
-        let ypos=float2nr((&lines - height) / 2)
-
-        let opts={
-            \ 'relative': 'editor',
-            \ 'row': ypos,
-            \ 'col': xpos,
-            \ 'width': width,
-            \ 'height': height
-            \ }
-
-        call nvim_open_win(buf, v:true, opts)
-    endfunction
-endif
 " }}}
 
 " Local {{{
